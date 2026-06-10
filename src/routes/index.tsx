@@ -1706,17 +1706,23 @@ function BalanceCard({
 
   const poster = (
     <div className="rounded-2xl border bg-[#fafaf7] p-4 sm:p-8">
-      <div className="flex items-center justify-center gap-px sm:gap-1 flex-wrap mb-6 sm:mb-8">
-        {("MI " + (club ? cleanClubName(club.name).toUpperCase() : "EQUIPO") + " 26/27")
-          .split("")
-          .map((ch, i) => (
-            <span
-              key={i}
-              className="inline-block bg-black text-white font-mono font-bold text-[10px] leading-none sm:text-xl px-[3px] py-1 sm:px-2 rounded-[3px] sm:rounded"
-            >
-              {ch === " " ? "\u00A0" : ch}
-            </span>
-          ))}
+      <div className="flex items-center justify-center gap-3 mb-6 sm:mb-8">
+        {club && (
+          <img
+            src={crestUrl(club.club_id)}
+            alt=""
+            className="size-12 sm:size-16 object-contain shrink-0"
+            onError={(e) => ((e.target as HTMLImageElement).style.display = "none")}
+          />
+        )}
+        <div className="text-left">
+          <div className="text-xl sm:text-3xl font-black tracking-tight leading-none">
+            {clubLabel}
+          </div>
+          <div className="mt-1 text-[11px] sm:text-sm font-bold uppercase tracking-[0.2em] text-brand-green">
+            Temporada 26/27
+          </div>
+        </div>
       </div>
 
       <div className="flex items-center justify-center gap-3 mb-6 sm:mb-8">
@@ -1725,7 +1731,7 @@ function BalanceCard({
         <div className="h-px flex-1 max-w-16 sm:max-w-24 bg-border" />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
         <EditableBalanceCol
           color="bg-red-600"
           title="BAJAS"
@@ -1738,63 +1744,59 @@ function BalanceCard({
             onEdit: (v) => onEditDeparture(i, v),
           }))}
         />
-        <div className="md:border-x md:px-6 space-y-4">
-          <EditableBalanceCol
-            color="bg-orange-500"
-            title="CESIONES (Salen)"
-            empty="Sin cesiones"
-            tone="text-orange-700"
-            items={cesionesOutIdx.map(({ d, i }) => ({
-              key: `co-${i}`,
-              name: d.player.name,
-              value: d.amount,
-              onEdit: (v) => onEditDeparture(i, v),
-            }))}
-          />
-          <EditableBalanceCol
-            color="bg-amber-500"
-            title="CESIONES (Llegan)"
-            empty="Sin cesiones"
-            tone="text-amber-700"
-            items={cesionesIn.map((p) => ({
-              key: `ci-${p.player_id}`,
-              name: p.name,
-              value: priceOf(p),
-              onEdit: (v) => onEditSigning(p.player_id, v),
-            }))}
-          />
-        </div>
-        <div className="space-y-4">
-          <EditableBalanceCol
-            color="bg-emerald-600"
-            title="ALTAS"
-            empty="Sin altas"
-            tone="text-emerald-700"
-            items={altasFichaje.map((p) => ({
-              key: `a-${p.player_id}`,
-              name: kindOf(p.player_id) === "libre" ? `${p.name} (libre)` : p.name,
-              value: priceOf(p),
-              onEdit: (v) => onEditSigning(p.player_id, v),
-            }))}
-          />
-          <EditableBalanceCol
-            color="bg-blue-700"
-            title="REGRESOS"
-            empty="Sin regresos"
-            tone="text-blue-700"
-            items={regresos.map((p) => ({
-              key: `r-${p.player_id}`,
-              name: p.name,
-              value: priceOf(p),
-              onEdit: (v) => onEditSigning(p.player_id, v),
-            }))}
-          />
-        </div>
+        <EditableBalanceCol
+          color="bg-orange-500"
+          title="CESIONES (Salen)"
+          empty="Sin cesiones"
+          tone="text-orange-700"
+          items={cesionesOutIdx.map(({ d, i }) => ({
+            key: `co-${i}`,
+            name: d.player.name,
+            value: d.amount,
+            onEdit: (v) => onEditDeparture(i, v),
+          }))}
+        />
+        <EditableBalanceCol
+          color="bg-amber-500"
+          title="CESIONES (Llegan)"
+          empty="Sin cesiones"
+          tone="text-amber-700"
+          items={cesionesIn.map((p) => ({
+            key: `ci-${p.player_id}`,
+            name: p.name,
+            value: priceOf(p),
+            onEdit: (v) => onEditSigning(p.player_id, v),
+          }))}
+        />
+        <EditableBalanceCol
+          color="bg-emerald-600"
+          title="ALTAS"
+          empty="Sin altas"
+          tone="text-emerald-700"
+          items={altasFichaje.map((p) => ({
+            key: `a-${p.player_id}`,
+            name: kindOf(p.player_id) === "libre" ? `${p.name} (libre)` : p.name,
+            value: priceOf(p),
+            onEdit: (v) => onEditSigning(p.player_id, v),
+          }))}
+        />
+        <EditableBalanceCol
+          color="bg-blue-700"
+          title="REGRESOS"
+          empty="Sin regresos"
+          tone="text-blue-700"
+          items={regresos.map((p) => ({
+            key: `r-${p.player_id}`,
+            name: p.name,
+            value: priceOf(p),
+            onEdit: (v) => onEditSigning(p.player_id, v),
+          }))}
+        />
       </div>
 
-      <div className="mt-8 flex justify-end">
+      <div className="mt-5 sm:mt-8 flex justify-center sm:justify-end">
         <div
-          className={`${balance >= 0 ? "bg-yellow-300" : "bg-red-200"} text-black font-extrabold text-2xl md:text-3xl px-5 py-2 rounded`}
+          className={`${balance >= 0 ? "bg-yellow-300" : "bg-red-200"} text-black font-extrabold text-lg sm:text-2xl md:text-3xl px-4 py-1.5 sm:px-5 sm:py-2 rounded`}
         >
           BALANCE ➜ {balance >= 0 ? "+" : ""}
           {fmtM(balance)}
@@ -1863,13 +1865,13 @@ function EditableBalanceCol({
   return (
     <div>
       <div
-        className={`inline-block ${color} text-white font-extrabold text-lg px-3 py-1 rounded mb-3`}
+        className={`inline-block ${color} text-white font-extrabold text-[11px] sm:text-base px-2 py-0.5 sm:px-3 sm:py-1 rounded mb-2 sm:mb-3`}
       >
         {title}
       </div>
-      <ul className="space-y-1 font-bold text-foreground">
+      <ul className="space-y-0.5 sm:space-y-1 font-bold text-foreground">
         {items.length === 0 && (
-          <li className="text-muted-foreground text-sm font-normal">{empty}</li>
+          <li className="text-muted-foreground text-[11px] sm:text-sm font-normal">{empty}</li>
         )}
         {items.map((it) => (
           <EditableBalanceRow
@@ -1908,7 +1910,7 @@ function EditableBalanceRow({
     setEditing(false);
   };
   return (
-    <li className="flex items-center gap-2 text-sm md:text-base">
+    <li className="flex items-center gap-1.5 text-[11px] sm:text-base">
       <span className="uppercase truncate flex-1">{name}</span>
       {editing ? (
         <>
