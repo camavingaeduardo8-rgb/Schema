@@ -1705,27 +1705,27 @@ function BalanceCard({
   const regresos = signings.filter((s) => kindOf(s.player_id) === "regreso");
 
   const poster = (
-    <div className="rounded-2xl border bg-[#fafaf7] p-8">
-      <div className="flex items-center justify-center gap-1 flex-wrap mb-8">
+    <div className="rounded-2xl border bg-[#fafaf7] p-4 sm:p-8">
+      <div className="flex items-center justify-center gap-px sm:gap-1 flex-wrap mb-6 sm:mb-8">
         {("MI " + (club ? cleanClubName(club.name).toUpperCase() : "EQUIPO") + " 26/27")
           .split("")
           .map((ch, i) => (
             <span
               key={i}
-              className="inline-block bg-black text-white font-mono font-bold text-base md:text-2xl px-2 py-1 rounded"
+              className="inline-block bg-black text-white font-mono font-bold text-[10px] leading-none sm:text-xl px-[3px] py-1 sm:px-2 rounded-[3px] sm:rounded"
             >
               {ch === " " ? "\u00A0" : ch}
             </span>
           ))}
       </div>
 
-      <div className="flex items-center justify-center gap-3 mb-8">
-        <div className="h-px flex-1 max-w-24 bg-border" />
-        <Brand />
-        <div className="h-px flex-1 max-w-24 bg-border" />
+      <div className="flex items-center justify-center gap-3 mb-6 sm:mb-8">
+        <div className="h-px flex-1 max-w-16 sm:max-w-24 bg-border" />
+        <Brand small />
+        <div className="h-px flex-1 max-w-16 sm:max-w-24 bg-border" />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
         <EditableBalanceCol
           color="bg-red-600"
           title="BAJAS"
